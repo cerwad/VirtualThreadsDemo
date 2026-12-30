@@ -11,16 +11,22 @@ repositories {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(27)
     }
 }
 
 application {
     mainClass = "com.cerwad.virtualthreads.VirtualThreadsDemo"
+    applicationDefaultJvmArgs = listOf("--enable-preview")
 }
 
-tasks.named<Test>("test") {
+tasks.withType<JavaCompile>().configureEach {
+    options.compilerArgs.add("--enable-preview")
+}
+
+tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    jvmArgs("--enable-preview")
 }
 
 dependencies {

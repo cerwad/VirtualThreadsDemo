@@ -1,6 +1,6 @@
 # Virtual Threads Demo
 
-An experimental Java 25 project built with Gradle to explore and test **Virtual Threads** (Project Loom) and the modern **`java.lang.Thread` API**.
+An experimental **Java 27** project built with Gradle to explore and test **Virtual Threads**, **`ScopedValue`**, **Structured Concurrency (`StructuredTaskScope` — JEP 533 Preview)**, and the modern **`java.lang.Thread` API**.
 
 ## Purpose
 
@@ -11,12 +11,12 @@ This repository serves as a sandbox for testing and benchmarking:
 - **Quick virtual thread creation** with `Thread.startVirtualThread(Runnable)`
 - **Fluent thread configuration** via the modern `Thread.Builder` API (`Thread.ofVirtual()` and `Thread.ofPlatform()`)
 - **Thread-per-task execution** using `Executors.newVirtualThreadPerTaskExecutor()` with `AutoCloseable` lifecycle management
-- **Thread inspection APIs** such as `Thread#isVirtual()` and custom naming patterns for virtual and platform threads
-- **High-concurrency blocking workloads** comparing throughput and ergonomics against traditional thread pools
+- **Structured Concurrency (JDK 27 JEP 533 Preview)** via `StructuredTaskScope.open(Joiner.allSuccessfulOrThrow(), ...)` for automatic cancellation, timeout configuration, and parent-child virtual thread hierarchies
+- **Scoped Values (`ScopedValue`)** for safely sharing immutable request/trace context across forked virtual threads without `ThreadLocal` pitfalls
 
 ## Tech Stack
 
-- **Java**: 25 (configured via Gradle JVM Toolchain)
+- **Java**: 27 (configured via Gradle JVM Toolchain with `--enable-preview`)
 - **Build Tool**: Gradle 9.9.4 (Kotlin DSL)
 - **Testing**: JUnit Jupiter 6
 
@@ -25,6 +25,7 @@ This repository serves as a sandbox for testing and benchmarking:
 ```text
 VirtualThreadsDemo/
 ├── build.gradle.kts
+├── gradle.properties
 ├── settings.gradle.kts
 └── src/
     ├── main/java/com/cerwad/virtualthreads/
@@ -37,7 +38,7 @@ VirtualThreadsDemo/
 
 ### Prerequisites
 
-- JDK 25 installed and available on your system (`java -version`)
+- **JDK 27** installed (configured by default to look in `/home/cedric/.jdks/openjdk-27` or `JAVA_HOME` via `gradle.properties`, while Gradle itself can run on JDK 25+).
 
 ### Run the Demo
 
